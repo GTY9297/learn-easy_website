@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+test-results
+playwright-report
+blob-report
+*.log
+
+# Local environment files (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
