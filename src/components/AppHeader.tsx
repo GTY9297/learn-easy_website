@@ -20,15 +20,11 @@ export function AppHeader({ route, hasState, onNavigate }: AppHeaderProps) {
   return (
     <header className="dp-header no-print">
       <div className="dp-header-inner">
-        <button type="button" className="dp-brand" onClick={() => onNavigate('/')} aria-label="JustLearn home">
+        <button type="button" className="dp-brand" onClick={() => onNavigate('/')} aria-label="Learn Easy home">
           <span className="dp-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
-              <path d="M6 24c5-1 5-9 10-9s5 6 10 5" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeDasharray="0.5 6" />
-              <circle cx="6" cy="24" r="3.2" fill="currentColor" />
-              <circle cx="26" cy="20" r="3.2" fill="currentColor" />
-            </svg>
+            <img src="/brand.svg" width="32" height="32" alt="" />
           </span>
-          <span className="dp-brand-name">JustLearn</span>
+          <span className="dp-brand-name">Learn Easy</span>
         </button>
 
         {hasState ? (

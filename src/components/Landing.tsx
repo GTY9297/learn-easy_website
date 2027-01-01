@@ -50,11 +50,12 @@ export function Landing({ hasState, onNavigate }: LandingProps) {
         <div className="landing-eyebrow">
           <Sparkles size={14} aria-hidden="true" /> Skill mastery, scheduled around your real life
         </div>
+        
         <h1 className="landing-title">
-          Learn it. <span className="hl-leaf">Prove it.</span> <span className="hl-sky">Keep it.</span>
+          Build a practice habit with <span className="hl-leaf">paced quests</span>
         </h1>
         <p className="landing-sub">
-          JustLearn turns any skill — Python, chess, strength training, guitar — into a deadline-aware timetable,
+          Learn Easy turns your learning goal — Python, chess, strength training, guitar — into a deadline-aware timetable,
           an illustrated roadmap and focused sessions with active recall, spaced Rusty Checks and proof-of-work you
           can actually show.
         </p>
@@ -92,7 +93,7 @@ export function Landing({ hasState, onNavigate }: LandingProps) {
         </div>
       </section>
 
-      <section className="landing-grid" aria-label="What is inside JustLearn">
+      <section className="landing-grid" aria-label="What is inside Learn Easy">
         {FEATURES.map((feature) => {
           const Icon = feature.icon;
           return (

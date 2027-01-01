@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  BarChart3,
   CheckCircle2,
   Lock,
   PlayCircle,
@@ -14,15 +13,11 @@ import {
 import type { AppState, NodeState } from '../types';
 import {
   buildLevelStateMap,
-  groupLevelsByBiome,
   roadmapLevels,
-  roadmapPlan,
   type RoadmapLevel,
 } from '../lib/curriculum';
-import { treeInputFrom } from '../lib/input';
 import { MASTERY_THRESHOLD } from '../lib/mastery';
 import { BiomeMap } from './LearnMap';
-import { Pippin, type PippinPose } from './Pippin';
 
 interface RoadmapProps {
   state: AppState;
@@ -35,17 +30,17 @@ interface RoadmapProps {
 
 type VisualState = 'mastered' | 'active' | 'retry' | 'locked';
 
-const VISUAL_META: Record<VisualState, { label: string; pose: PippinPose; kicker: string }> = {
+const VISUAL_META: Record<VisualState, { label: string; pose: string; kicker: string }> = {
   mastered: { label: 'Mastered', pose: 'happy', kicker: 'Mastery Pass earned' },
-  active: { label: 'Active', pose: 'thinking', kicker: 'Next up on the climb' },
-  retry: { label: 'Retry Queue', pose: 'confused', kicker: 'Needs a revisit' },
+  active: { label: 'Active', pose: 'focused', kicker: 'Next up on the climb' },
+  retry: { label: 'Retry Queue', pose: 'encouraging', kicker: 'Needs a revisit' },
   locked: { label: 'Locked', pose: 'idle', kicker: 'Further up the trail' },
 };
 
 /**
  * Roadmap — fullscreen interactive climb. A minimal floating bar carries the
  * exit control, overall mastery and progress sheet; the map canvas fills the
- * viewport; selecting any node slides in the inspector drawer where Pippin
+ * viewport; selecting any node slides in the inspector drawer where Guide
  * reflects the node state (Active, Mastered >=72%, Retry Queue, Locked) and a
  * single primary CTA launches the lesson through the App's launch guard.
  */
@@ -55,15 +50,9 @@ export function Roadmap({ state, today, terrainOverrides, onLaunch, onExit }: Ro
   const stateMap = useMemo(() => buildLevelStateMap(levels, masteredIds), [levels, masteredIds]);
   const masteredCount = levels.filter((level) => stateMap[level.node.id] === 'completed').length;
   const overallPct = levels.length > 0 ? Math.round((masteredCount / levels.length) * 100) : 0;
-  const groups = useMemo(() => groupLevelsByBiome(levels), [levels]);
   const activeLevel = levels.find((level) => stateMap[level.node.id] === 'current') ?? null;
-  const plan = useMemo(
-    () => roadmapPlan(treeInputFrom(state.profile, state.learnerName, state.constraints)),
-    [state.profile, state.learnerName, state.constraints],
-  );
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [progressOpen, setProgressOpen] = useState(false);
   const drawerCloseRef = useRef<HTMLButtonElement | null>(null);
 
   const selected = useMemo(() => {
@@ -93,7 +82,6 @@ export function Roadmap({ state, today, terrainOverrides, onLaunch, onExit }: Ro
 
   const handleSelect = useCallback(
     (level: RoadmapLevel) => {
-      setProgressOpen(false);
       // Clicking the already-selected node collapses the inspector again.
       if (selectedId === level.node.id) {
         setSelectedId(null);
@@ -113,15 +101,15 @@ export function Roadmap({ state, today, terrainOverrides, onLaunch, onExit }: Ro
   const closeDrawer = useCallback(() => setSelectedId(null), []);
 
   useEffect(() => {
-    if (!selectedId && !progressOpen) return;
+    if (!selectedId) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       if (selectedId) setSelectedId(null);
-      else setProgressOpen(false);
+
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectedId, progressOpen]);
+  }, [selectedId]);
 
   // Move focus into the inspector when a node is selected so keyboard and
   // screen-reader users land on the drawer instead of the map behind it.
@@ -172,7 +160,7 @@ export function Roadmap({ state, today, terrainOverrides, onLaunch, onExit }: Ro
             <ArrowLeft size={18} aria-hidden="true" />
           </button>
           <div className="roadmap-bar-title">
-            <span className="eyebrow">Interactive roadmap</span>
+            <span className="eyebrow">Roadmap</span>
             <strong>
               {state.profile.skill}
               {levels.length > 0
@@ -189,104 +177,8 @@ export function Roadmap({ state, today, terrainOverrides, onLaunch, onExit }: Ro
             <Trophy size={13} aria-hidden="true" />
             <span data-testid="overall-mastery">{overallPct}%</span>
           </span>
-          <span
-            className="roadmap-pill roadmap-pill-ceiling"
-            data-testid="roadmap-ceiling-badge"
-            title={`Expected Ceiling: ${plan.budgetHours} budgeted hours`}
-          >
-            Ceiling {plan.budgetHours}h
-          </span>
-          <button
-            type="button"
-            className={`btn-3d btn-sm roadmap-progress-btn ${progressOpen ? 'btn-ghost' : 'btn-void'}`}
-            data-testid="roadmap-progress-toggle"
-            aria-expanded={progressOpen}
-            aria-controls="roadmap-progress-panel"
-            onClick={() => setProgressOpen((value) => !value)}
-          >
-            <BarChart3 size={15} aria-hidden="true" />
-            <span className="roadmap-progress-label">Progress</span>
-          </button>
         </div>
-
-        {progressOpen ? (
-          <section
-            id="roadmap-progress-panel"
-            className="roadmap-progress-panel"
-            data-testid="roadmap-summary"
-            aria-label="Roadmap progress"
-          >
-            <div className="roadmap-overall">
-              <div className="roadmap-overall-copy">
-                <span className="eyebrow">
-                  <Trophy size={13} aria-hidden="true" /> Overall mastery
-                </span>
-                <strong>{overallPct}%</strong>
-                <span className="stat-note">
-                  {masteredCount} of {levels.length} levels mastered
-                  {activeLevel ? ` · active: Level ${activeLevel.number}` : ''}
-                </span>
-              </div>
-              <div
-                className="progress-track progress-track-lg"
-                role="progressbar"
-                aria-valuenow={overallPct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label="Overall mastery"
-              >
-                <span
-                  className="is-leaf"
-                  style={{ transform: `scaleX(${Math.min(100, Math.max(0, overallPct)) / 100})` }}
-                />
-              </div>
-            </div>
-
-            <div className="roadmap-ceiling card-soft" data-testid="expected-ceiling">
-              <span className="eyebrow">Expected Ceiling</span>
-              <strong>{plan.budgetHours} budgeted hours</strong>
-              <span className="stat-note">
-                {plan.targetLevels} daily quests · {plan.minutesPerSession} min · {plan.capstoneCount} checkpoints
-              </span>
-            </div>
-
-            {groups.length > 0 ? (
-              <div className="biome-bars" data-testid="biome-bars">
-                {groups.map((group) => {
-                  const done = group.levels.filter((level) => stateMap[level.node.id] === 'completed').length;
-                  const total = group.levels.length;
-                  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-                  return (
-                    <div key={group.biome.id} className="biome-bar-row" data-testid={`biome-bar-${group.biome.id}`}>
-                      <span className="biome-bar-name" style={{ color: group.biome.accent }}>
-                        {group.biome.name}
-                      </span>
-                      <div
-                        className="progress-track"
-                        role="progressbar"
-                        aria-valuenow={pct}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={`${group.biome.name} mastery`}
-                      >
-                        <span
-                          style={{
-                            transform: `scaleX(${Math.min(100, Math.max(0, pct)) / 100})`,
-                            background: group.biome.accent,
-                          }}
-                        />
-                      </div>
-                      <span className="biome-bar-count">
-                        {done}/{total} · {pct}%
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-      </header>
+            </header>
 
       <div className={`roadmap-canvas ${selected ? 'has-drawer' : ''}`}>
         {levels.length > 0 ? (
@@ -337,13 +229,13 @@ export function Roadmap({ state, today, terrainOverrides, onLaunch, onExit }: Ro
             </header>
 
             <div
-              className={`roadmap-pippin roadmap-pippin-${selected.visual}`}
-              data-testid="roadmap-pippin"
+              className={`roadmap-guide roadmap-guide-${selected.visual}`}
+              data-testid="roadmap-guide"
               data-pose={meta.pose}
               data-state={selected.visual}
             >
-              <Pippin pose={meta.pose} size={120} label={`Pippin is ${meta.label.toLowerCase()}`} />
-              <div className="roadmap-pippin-copy">
+              
+              <div className="roadmap-guide-copy">
                 <span className={`roadmap-state-chip is-${selected.visual}`}>
                   {selected.visual === 'mastered' ? (
                     <CheckCircle2 size={13} aria-hidden="true" />

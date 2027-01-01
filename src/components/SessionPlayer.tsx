@@ -65,6 +65,7 @@ import {
   type CommitResult,
 } from '../lib/session';
 import { questionLoadingStages, proTips } from '../lib/tips';
+
 import { TutorStudio, type TutorContext } from './TutorStudio';
 
 interface SessionPlayerProps {
@@ -180,6 +181,7 @@ function QuestionRunner({
   const [mainOutcomes, setMainOutcomes] = useState<Record<string, { confidence: Confidence; correct: boolean }>>({});
   const [recoveredIds, setRecoveredIds] = useState<Record<string, boolean>>({});
   const [queuedNow, setQueuedNow] = useState(false);
+  const [supportHintId, setSupportHintId] = useState<string | null>(null);
 
   useEffect(() => {
     setPass('main');
@@ -320,6 +322,12 @@ function QuestionRunner({
         </div>
       ) : null}
 
+      <div className="quest-asker" data-state={wrongNow ? 'support' : correctNow ? 'correct' : selected !== null ? 'attentive' : 'asking'}>
+        
+        <div className="quest-bubble" aria-live="polite">
+          {wrongNow ? 'Take your time. We can revisit this.' : correctNow ? 'Nice work! Keep going.' : selected !== null ? 'Ready when you are.' : pass === 'retry' ? 'Let’s revisit this one.' : 'What do you think?'}
+        </div>
+      </div>
       <div className="qrunner-prompt">
         <h3>{promptMain}</h3>
         {promptPosition ? <pre className="chess-diagram">{promptPosition}</pre> : null}
@@ -422,6 +430,14 @@ function QuestionRunner({
             </strong>
           </div>
           <p>{question.explanation}</p>
+          {wrongNow ? (
+            <div className="quest-support-hint">
+              <button type="button" className="btn-3d btn-void btn-sm" onClick={() => setSupportHintId(question.id)}>
+                <Lightbulb size={15} aria-hidden="true" /> Show a hint
+              </button>
+              {supportHintId === question.id ? <p role="status">{question.hint}</p> : null}
+            </div>
+          ) : null}
           {wrongNow && pass === 'main' ? (
             <p className="feedback-note">
               {queuedNow
@@ -729,7 +745,7 @@ function DrillGym({
       <div className="drill-block">
         <h3><Dumbbell size={18} aria-hidden="true" /> Today’s split: {split} · {pattern} pattern</h3>
         <p className="stat-note">
-          Guided Schedule + Off-Screen Log — JustLearn never uses your camera or claims form tracking. Perform the sets in your gym and log them here.
+          Guided Schedule + Off-Screen Log — Learn Easy never uses your camera or claims form tracking. Perform the sets in your gym and log them here.
         </p>
         <div className={`balance-box ${balance.status === 'balanced' ? 'is-balanced' : 'is-warning'}`} data-testid="drill-gym-balance">
           <strong>{balance.status === 'balanced' ? 'Week is balanced' : 'Split needs balance'}</strong>
@@ -1014,6 +1030,7 @@ export function SessionPlayer({ state, session, today, onClose, onFinish }: Sess
       const tips = proTips({ skill: profile.skill, goal: profile.goal, level: profile.level, deadline: profile.deadline.choice, topic: session.nodeTitle });
       body = (
         <div className="player-loading" data-testid="lesson-loading" role="status">
+          
           <Loader2 size={26} className="spin" aria-hidden="true" />
           <h3>{step === 'teach' ? 'Writing your lesson…' : 'Loading your worked example…'}</h3>
           <p>{stage}</p>
@@ -1114,6 +1131,7 @@ export function SessionPlayer({ state, session, today, onClose, onFinish }: Sess
       const stages = questionLoadingStages(session.nodeTitle, plan.questionsPerLesson);
       body = (
         <div className="player-loading" data-testid="questions-loading" role="status">
+          
           <Loader2 size={26} className="spin" aria-hidden="true" />
           <h3>Preparing {plan.questionsPerLesson} checks…</h3>
           <p>{stages[stageIndex % stages.length]}</p>
@@ -1254,6 +1272,7 @@ export function SessionPlayer({ state, session, today, onClose, onFinish }: Sess
     const remainingMisses = result?.remainingMisses ?? Math.max(0, summaryStats.remediated - recoveredCorrect);
     body = (
       <div className="summary" data-testid="session-summary">
+        
         <span className="eyebrow">Session summary</span>
         <h2>{result?.masteryPass ? 'Mastery Pass! ' : ''}{session.nodeTitle}</h2>
         <div className={`mastery-pass ${result?.masteryPass ? 'is-pass' : 'is-open'}`} data-testid="mastery-pass" data-pass={result?.masteryPass ? 'true' : 'false'}>

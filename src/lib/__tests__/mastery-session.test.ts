@@ -1206,7 +1206,7 @@ describe('buildProofCard', () => {
 
     const exported = proofCardExport(card);
     expect(exported).toMatchObject({
-      app: 'JustLearn',
+      app: 'Learn Easy',
       artifact: 'proof-of-work',
       title: 'Proof of Work — Python',
       learnerName: 'Pranav',

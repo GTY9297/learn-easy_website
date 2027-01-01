@@ -123,7 +123,7 @@ export function buildProofCard(state: AppState, today: string, days = 7): ProofC
 /** Structural export object for download. */
 export function proofCardExport(card: ProofCard): Record<string, unknown> {
   return {
-    app: 'JustLearn',
+    app: 'Learn Easy',
     artifact: 'proof-of-work',
     exportedAt: new Date().toISOString(),
     title: card.title,

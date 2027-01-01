@@ -407,7 +407,7 @@ export function Onboarding({ initial, editing, onComplete, onCancel }: Onboardin
           <div className="onb-step" data-testid="step-basics">
             <h2>What do you want to master?</h2>
             <p className="onb-hint">
-              Any skill works — Python, chess tactics, strength training, guitar. The skill name also picks your
+              Choose a learning goal — Python, chess tactics, strength training, guitar. The skill name also picks your
               execution mode (we detected: <strong>{domainLabel(domain)}</strong>).
             </p>
             <label className="field">

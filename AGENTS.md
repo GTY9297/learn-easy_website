@@ -37,7 +37,7 @@
 ### 6. Learning tree & mascot
 - Tree layout lives in `src/lib/treeLayout.ts` (SVG viewBox `1200 × 820`, trunk + four canopy branches).
 - Keep mouse-wheel zoom, two-pointer pinch, button zoom, drag pan, reset, center-on-current, click-to-inspect, and progressive labels (current/selected/hover at default zoom; all labels ≥ 1.35×; branch names ≥ 1.5×).
-- Pippin (`src/components/Pippin.tsx`) keeps the seven states `idle`, `happy`, `thinking`, `confused`, `sad`, `angry`, `ultra_angry`. `ultra_angry` is reserved for a broken streak. Do not reintroduce owl, beak, or feather motifs, and never use another brand's name or logo.
+- Guide (`src/components/Guide.tsx`) keeps the seven states `idle`, `happy`, `thinking`, `confused`, `sad`, `angry`, `ultra_angry`. `ultra_angry` is reserved for a broken streak. Do not reintroduce owl, beak, or feather motifs, and never use another brand's name or logo.
 
 ### 7. Styling
 - Chunky rounded cards (`.card-3d`) and tactile buttons (`.btn-3d`, `border-b-4`, `active:translate-y-[2px]`), `tabular-nums` for telemetry, bundled Fredoka/Nunito fonts, `prefers-reduced-motion` support.

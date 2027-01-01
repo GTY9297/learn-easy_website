@@ -667,7 +667,7 @@ test('timetable: calendar, split builder, deload, missed-session reschedule, .ic
 
   // RFC 5545 .ics download.
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('ics-download').click()]);
-  expect(download.suggestedFilename()).toBe('justlearn-python.ics');
+  expect(download.suggestedFilename()).toBe('learn-easy-python.ics');
   const icsPath = await download.path();
   const ics = await readFile(icsPath, 'utf8');
   expect(ics.startsWith('BEGIN:VCALENDAR\r\n')).toBe(true);
@@ -684,7 +684,7 @@ test('timetable: calendar, split builder, deload, missed-session reschedule, .ic
   expect(eventCount).toBe(exportable.length);
   expect(eventCount).toBe((unfolded.match(/END:VEVENT/g) ?? []).length);
   expect(unfolded).toContain('VERSION:2.0');
-  expect(unfolded).toContain('PRODID:-//JustLearn//Skill Mastery Platform//EN');
+  expect(unfolded).toContain('PRODID:-//Learn Easy//Skill Mastery Platform//EN');
   expect(unfolded).toContain('CALSCALE:GREGORIAN');
   expect(unfolded).toContain('SUMMARY:Python — Build (Deload)');
   expect(unfolded).toContain('DTSTART:');
@@ -750,7 +750,7 @@ test('roadmap is an interactive canvas with a launch inspector; Learn map climbs
   );
   expect(interactiveNodes).toBe(true);
 
-  // Active node (Level 1): a real pointer click opens the drawer, shows Active Pippin and the single launch CTA.
+  // Active node (Level 1): a real pointer click opens the drawer, shows Active Guide and the single launch CTA.
   const levelOneNode = page.locator('[data-testid="biome-map-roadmap"] [data-level="1"]').first();
   await levelOneNode.scrollIntoViewIfNeeded();
   const nodeBox = await levelOneNode.boundingBox();
@@ -758,7 +758,7 @@ test('roadmap is an interactive canvas with a launch inspector; Learn map climbs
   await page.mouse.click(nodeBox!.x + nodeBox!.width / 2, nodeBox!.y + nodeBox!.height / 2);
   await expect(page.getByTestId('roadmap-drawer')).toBeVisible();
   await expect(page.getByTestId('roadmap-drawer')).toHaveAttribute('data-state', 'active');
-  await expect(page.getByTestId('roadmap-pippin')).toHaveAttribute('data-pose', 'thinking');
+  await expect(page.getByTestId('roadmap-guide')).toHaveAttribute('data-pose', 'thinking');
   await expect(page.getByTestId('roadmap-launch')).toBeEnabled();
   await expect(page.getByTestId('roadmap-launch')).toContainText('Start Level 1 lesson');
   await expect(page.getByTestId('session-player')).toHaveCount(0);
@@ -766,12 +766,12 @@ test('roadmap is an interactive canvas with a launch inspector; Learn map climbs
   await levelOneNode.click();
   await expect(page.getByTestId('roadmap-drawer')).toHaveCount(0);
 
-  // Locked node (Level 3): Pippin idles and the launch CTA is disabled — sequential locking stays intact.
+  // Locked node (Level 3): Guide idles and the launch CTA is disabled — sequential locking stays intact.
   const lockedNode = page.locator('[data-testid="biome-map-roadmap"] [data-level="3"]').first();
   await lockedNode.scrollIntoViewIfNeeded();
   await lockedNode.click();
   await expect(page.getByTestId('roadmap-drawer')).toHaveAttribute('data-state', 'locked');
-  await expect(page.getByTestId('roadmap-pippin')).toHaveAttribute('data-pose', 'idle');
+  await expect(page.getByTestId('roadmap-guide')).toHaveAttribute('data-pose', 'idle');
   await expect(page.getByTestId('roadmap-launch')).toBeDisabled();
   await expect(page.getByTestId('roadmap-launch')).toContainText('Locked');
   await expect(page.getByTestId('session-player')).toHaveCount(0);
@@ -1652,10 +1652,10 @@ test('tutor studio, settings edit/regenerate/terrain/export/reset flows and rout
 
   // ----- Export progress JSON (no credential fields) -----
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-data').click()]);
-  expect(download.suggestedFilename()).toBe('justlearn-python-progress.json');
+  expect(download.suggestedFilename()).toBe('learn-easy-python-progress.json');
   const exported = JSON.parse(await readFile(await download.path(), 'utf8')) as Record<string, unknown>;
   expect(exported).toMatchObject({
-    app: 'JustLearn',
+    app: 'Learn Easy',
     version: 3,
     learnerName: 'Pranav',
     totalLevels: await totalTreeNodes(afterRegen.tree),

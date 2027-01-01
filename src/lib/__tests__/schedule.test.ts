@@ -575,7 +575,7 @@ describe('buildICS', () => {
 
   it('emits a complete CRLF calendar with the required header properties', () => {
     expect(ics.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n')).toBe(true);
-    expect(unfoldedLines).toContain('PRODID:-//JustLearn//Skill Mastery Platform//EN');
+    expect(unfoldedLines).toContain('PRODID:-//Learn Easy//Skill Mastery Platform//EN');
     expect(unfoldedLines).toContain('CALSCALE:GREGORIAN');
     expect(unfoldedLines).toContain('METHOD:PUBLISH');
     expect(unfoldedLines).toContain('X-WR-CALNAME:Python sessions — Pranav');
@@ -596,12 +596,12 @@ describe('buildICS', () => {
   it('omits missed and skipped sessions and exports completed, partial, scheduled and deload sessions', () => {
     expect((ics.match(/BEGIN:VEVENT/g) ?? []).length).toBe(4);
     expect((ics.match(/END:VEVENT/g) ?? []).length).toBe(4);
-    expect(unfoldedLines).toContain('UID:session-2026-01-05@driftpath.local');
-    expect(unfoldedLines).toContain('UID:session-2026-01-06@driftpath.local');
-    expect(unfoldedLines).toContain('UID:session-2026-01-07@driftpath.local');
-    expect(unfoldedLines).toContain('UID:session-2026-01-08@driftpath.local');
-    expect(unfoldedLines).not.toContain('UID:session-2026-01-09@driftpath.local');
-    expect(unfoldedLines).not.toContain('UID:session-2026-01-10@driftpath.local');
+    expect(unfoldedLines).toContain('UID:session-2026-01-05@learn-easy.local');
+    expect(unfoldedLines).toContain('UID:session-2026-01-06@learn-easy.local');
+    expect(unfoldedLines).toContain('UID:session-2026-01-07@learn-easy.local');
+    expect(unfoldedLines).toContain('UID:session-2026-01-08@learn-easy.local');
+    expect(unfoldedLines).not.toContain('UID:session-2026-01-09@learn-easy.local');
+    expect(unfoldedLines).not.toContain('UID:session-2026-01-10@learn-easy.local');
     expect(unfoldedLines).not.toContain('X-DRIFTPATH-STATUS:MISSED');
     expect(unfoldedLines).not.toContain('X-DRIFTPATH-STATUS:SKIPPED');
     expect(unfoldedLines.filter((line) => line.startsWith('X-DRIFTPATH-STATUS:'))).toEqual([
@@ -631,7 +631,7 @@ describe('buildICS', () => {
     expect(unfoldedLines).toContain('SUMMARY:Python — Practice (Deload)');
     expect(unfoldedLines).toContain('SUMMARY:Python — Recall');
     expect(unfoldedLines).toContain('SUMMARY:Python — Build');
-    expect(unfoldedLines).toContain('CATEGORIES:JustLearn\\,Python');
+    expect(unfoldedLines).toContain('CATEGORIES:Learn Easy\\,Python');
 
     const descriptions = unfoldedLines.filter((line) => line.startsWith('DESCRIPTION:'));
     expect(descriptions).toHaveLength(4);
@@ -659,7 +659,7 @@ describe('buildICS', () => {
     const lines = special.replace(/\r\n[ \t]/g, '').split('\r\n');
     expect(lines).toContain('X-WR-CALNAME:Math\\, Logic sessions — Ada');
     expect(lines).toContain('SUMMARY:Math\\, Logic — Read\\; write\\, trace');
-    expect(lines).toContain('CATEGORIES:JustLearn\\,Math\\, Logic');
+    expect(lines).toContain('CATEGORIES:Learn Easy\\,Math\\, Logic');
     expect(lines).toContain('DESCRIPTION:After lunch\\; daily\\\\practice\\nSession 1: Read\\; write\\, trace · 20 min.\\nRecurring weekday: Mon.');
   });
 

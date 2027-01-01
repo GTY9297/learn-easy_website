@@ -349,7 +349,7 @@ describe('dynamic per-lesson budget', () => {
     expect(questionsPerLessonFor(0.5, 5, 'concise')).toBe(4);
     // A 60 min session scales up: practice 40m → round(40/3) = 13 → clamped to 10.
     expect(questionsPerLessonFor(1.0, 5, 'standard', 60)).toBe(10);
-    // A 15 min session: practice 10m → 3 checks (one per tier).
+    // A quarter-hour session: practice 10m → 3 checks (one per tier).
     expect(questionsPerLessonFor(1.0, 5, 'standard', 15)).toBe(3);
   });
 
@@ -407,7 +407,7 @@ describe('roadmapPlan scaling', () => {
     expect(plan.capstoneCount).toBe(26);
   });
 
-  it('scales 4 days/week × 6 months × 15 min to a 104-quest floor (expected ceiling from budgeted hours)', () => {
+  it('scales 4 days/week × 6 months × 15m to a 104-quest floor (expected ceiling from budgeted hours)', () => {
     const plan = roadmapPlan(makeInput({ minutesPerSession: 15, activeDaysPerWeek: 4 }));
     expect(plan.totalActiveDays).toBe(104);
     expect(plan.questFloor).toBe(104);
@@ -804,7 +804,7 @@ describe('skill domain detection & tracks', () => {
         { skill: 'Guitar', timeOfDay: 'morning', minutesPerSession: 15, activeDays: [] },
         ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
       ),
-    ).toBe('After I finish my morning coffee, I will practise Guitar for 15 minutes.');
+    ).toBe(`After I finish my morning coffee, I will practise Guitar for ${15} minutes.`);
   });
 
   it('spreads domain split labels deterministically across the active weekdays', () => {
@@ -905,12 +905,12 @@ describe('router helpers', () => {
   it('gives every route a distinct document title', () => {
     const titles = ROUTES.map((route) => routeTitle(route));
     expect(new Set(titles).size).toBe(ROUTES.length);
-    expect(routeTitle('/app')).toBe('Today Dashboard · JustLearn');
+    expect(routeTitle('/app')).toBe('Today Dashboard · Learn Easy');
     expect(routeTitle('/timetable')).toContain('Timetable');
     expect(routeTitle('/roadmap')).toContain('Roadmap');
-    expect(routeTitle('/learn')).toBe('Learn · JustLearn');
-    expect(routeTitle('/tutor')).toBe('AI Tutor · JustLearn');
-    expect(routeTitle('/')).toContain('JustLearn');
+    expect(routeTitle('/learn')).toBe('Learn · Learn Easy');
+    expect(routeTitle('/tutor')).toBe('AI Tutor · Learn Easy');
+    expect(routeTitle('/')).toContain('Learn Easy');
   });
 });
 

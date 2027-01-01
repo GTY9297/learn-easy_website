@@ -160,7 +160,7 @@ export function Timetable({ state, today, onScheduleChange, onCopyIntention, int
       skill: profile.skill,
       intention,
     });
-    const filename = `justlearn-${safeFilename(profile.skill)}.ics`;
+    const filename = `learn-easy-${safeFilename(profile.skill)}.ics`;
     downloadICS(filename, ics);
     const exported = schedule.sessions.filter((s) => s.status !== 'missed' && s.status !== 'skipped').length;
     notify(`Downloaded ${filename} with ${exported} calendar event${exported === 1 ? '' : 's'}.`, 'success');
@@ -169,6 +169,7 @@ export function Timetable({ state, today, onScheduleChange, onCopyIntention, int
   return (
     <main className="page timetable" data-testid="timetable">
       <section className="page-head timetable-head">
+        
         <div>
           <span className="eyebrow"><CalendarDays size={13} aria-hidden="true" /> Timetable</span>
           <h1>Study calendar</h1>

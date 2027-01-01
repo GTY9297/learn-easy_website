@@ -1,6 +1,6 @@
-# JustLearn
+# Learn Easy
 
-**JustLearn — Master Any Skill in 15 Minutes a Day.** A local-first learning and habit workspace that turns one skill or habit into a branching learning tree, then keeps you moving with short practice gates, spaced reviews, honest streaks, and a deterministic simulated-cohort percentile.
+**Learn Easy — Paced Practice and Active Recall.** A local-first learning and habit workspace that turns one skill or habit into a branching learning tree, then keeps you moving with short practice gates, spaced reviews, honest streaks, and a deterministic simulated-cohort percentile.
 
 Built with **React 18 + Vite 6 + TypeScript (strict) + Tailwind CSS 3**. There is no database, no login and no telemetry: your setup and progress live in `localStorage`. AI generation runs through a server-side route (`/api/ai/tree`, `/api/ai/questions`) whose provider keys stay on the server.
 
@@ -56,7 +56,7 @@ Routing lives in `src/lib/router.ts` plus History API glue in `src/App.tsx`:
 
 ## Onboarding & settings isolation
 
-Onboarding asks five questions, **one per screen**, with a progress bar, Back/Next, and Pippin hosting:
+Onboarding asks five questions, **one per screen**, with a progress bar, Back/Next, and Guide hosting:
 
 1. **Skill or habit** — free text (2–60 characters) or a quick-pick chip.
 2. **Current level** — New to it / Know the basics / Comfortable / Advanced.
@@ -89,7 +89,7 @@ Secrets are read from the **server environment only**, per request. Client code 
 - `GEMINI_API_KEY` is the only credential; `VITE_*` Gemini keys and secondary provider keys are ignored. Successful live responses are cached in memory per prompt and identical in-flight requests are deduplicated.
 - **Model ladder:** one configurable cheap model (`GEMINI_MODEL`, default `gemini-3.5-flash-lite`), with `gemini-2.5-flash-lite` as fallback only after HTTP 429/503 retries. Each call asks for strict JSON Schema output (`response_format: { type: 'json_schema', json_schema: { name, strict: true, schema } }`), retried with `{ type: 'json_object' }` and then plain `{ model, messages }` only when a gateway rejects the format/optional fields with HTTP 400/422. Output is always validated again on the server; reasons are sanitized and provider keys redacted before anything reaches the browser.
 - **Tree schema** (`TREE_JSON_SCHEMA`): `{ goal, learnerName, startingLevel, constraints, branches, prereqs }` with 4–6 branches (5 by default) and 2–4 topic nodes per branch; ids are unique lowercase slugs; learner identity fields (`learnerName`, `startingLevel`, `constraints`) are always taken from the submitted input, never from model prose.
-- **Question schema** (`QUESTIONS_JSON_SCHEMA`): 1–3 questions, each with a unique slug id, prompt, 3–4 unique options, integer `answerIndex`, short explanation, and a 1-line `pippinCue` shown beside the question in Pippin's drawer.
+- **Question schema** (`QUESTIONS_JSON_SCHEMA`): 1–3 questions, each with a unique slug id, prompt, 3–4 unique options, integer `answerIndex`, short explanation, and a 1-line `guideCue` shown beside the question in Guide's drawer.
 - **No silent template fallback.** A failed live request returns `{ ok: false, error }` with the real HTTP status and sanitized message; nothing is cached and no template tree/questions are shown. The UI displays an error banner with **Retry** and a clearly labelled **Demo Fallback** button. Only clicking Demo Fallback builds the deterministic tree/questions, labels them `DEMO FALLBACK`, persists the tree as `source: 'fallback'` with the failure reason, and never caches questions as live.
 - **Caching:** successful live trees and questions are cached in `localStorage` under `drift.path.tree.cache.v1` and `drift.path.quiz.cache.v2`, keyed by the full learner profile (name, skill, level, goal, deadline, constraints) and, for questions, branch + topic ids. Fallback results are never cached.
 - **Error codes:** `missing-key` (503), `offline` (503), `rate-limited` (429), `auth` (401/403), `bad-request` (400), `invalid-response` (502), `server-error` (5xx). Cancellation (`AbortError`) is never converted into an error banner or fallback: the request is aborted and the learner's answers/tree stay untouched.
@@ -115,23 +115,23 @@ All rules are pure functions in `src/lib/progress.ts`:
 - **Simulated-cohort percentile:**
   `round(completion × 80 + min(12, streak × 2) + min(8, activeDaysLast7 × 8 / 7))`, clamped to `0..99`, and `0` when there is no progress (`completion = 0` and `XP = 0`). It uses no randomness and is recomputed from progress, streak, and the last 7 days of activity only — so it is stable across reloads. The UI labels it "Simulated cohort" and prints the inputs and formula next to the value.
 - **Spaced repetition:** completing a topic schedules a review tomorrow (interval 1 day). Successful reviews reschedule to +1, +3, +6, +12, +24, then +30 days (cap 30). The header nav shows a due-count badge, `/calendar` lists due and upcoming reviews, and the hero CTA prioritises a due review.
-- **Streak & daily goal:** first active day = 1; next-day activity increments; same-day repeats hold; a 1-day gap consumes a freeze and keeps the streak; a longer gap (or 1-day gap with no freeze) resets to 1 and shows Pippin `ultra_angry` / "Streak broken". Status derives from today's logged minutes against the daily target: `new`, `safe` (goal met), `at-risk`, `protected` (freeze ready for a missed day), or `broken`.
+- **Streak & daily goal:** first active day = 1; next-day activity increments; same-day repeats hold; a 1-day gap consumes a freeze and keeps the streak; a longer gap (or 1-day gap with no freeze) resets to 1 and shows Guide `ultra_angry` / "Streak broken". Status derives from today's logged minutes against the daily target: `new`, `safe` (goal met), `at-risk`, `protected` (freeze ready for a missed day), or `broken`.
 - **Daily goal:** the hero shows `todayMinutes / dailyMinutes`; practice sessions add the topic's estimated minutes to the day's log.
 
 ### Practice
 
 - Three questions per session (AI-generated when configured, otherwise deterministic from path data with seeded shuffling). Passing requires ⌈2/3⌉ correct — 2 of 3.
-- Immediate per-question feedback with the explanation and highlighted correct/incorrect options; a retry path that never removes progress; the result card shows score, XP earned, next review, and Pippin's reaction.
+- Immediate per-question feedback with the explanation and highlighted correct/incorrect options; a retry path that never removes progress; the result card shows score, XP earned, next review, and Guide's reaction.
 - Completions unlock dependents; `Recompile` from Settings or "Retry live path" preserves XP/streak and reconciles completions/reviews against the new node ids.
 
-### Pippin
+### Guide
 
-`src/components/Pippin.tsx` is a rounded pebble / compass mascot (no owl, beak, or feathers) with seven states — `idle`, `happy`, `thinking`, `confused`, `sad`, `angry`, `ultra_angry`. `ultra_angry` is reserved for a broken streak. States map to hosting, compiling (spinning halo), success, errors/fallback, and rewards. Animations respect `prefers-reduced-motion`.
+`src/components/Guide.tsx` is a rounded pebble / compass mascot (no owl, beak, or feathers) with seven states — `idle`, `happy`, `thinking`, `confused`, `sad`, `angry`, `ultra_angry`. `ultra_angry` is reserved for a broken streak. States map to hosting, compiling (spinning halo), success, errors/fallback, and rewards. Animations respect `prefers-reduced-motion`.
 
 ### Export / reset
 
 - Stored under `localStorage["drift.path.state.v1"]` as `{ profile, plan, progress }`, strictly validated on load (bad shapes are discarded).
-- **Export progress JSON** downloads `justlearn-<skill>-progress.json` with `{ app: 'JustLearn', version: 1, exportedAt, profile, progress }`.
+- **Export progress JSON** downloads `learn-easy-<skill>-progress.json` with `{ app: 'Learn Easy', version: 1, exportedAt, profile, progress }`.
 - **Reset progress** keeps your setup and path and resets XP, streak, freezes, activity, completions and reviews to initial values.
 - **Reset everything** clears the storage key and returns to onboarding.
 
@@ -143,7 +143,7 @@ All rules are pure functions in `src/lib/progress.ts`:
 src/
   types.ts                    Shared domain types and option lists
   main.tsx                    React root + bundled fonts
-  index.css                   Tailwind layers, 3D button/card primitives, Pippin animations
+  index.css                   Tailwind layers, 3D button/card primitives, Guide animations
   App.tsx                     Routing, persistence, compile/recompile, practice modal, toasts
   lib/
     date.ts                   Local ISO date parsing, add, diff, formatting
@@ -156,11 +156,11 @@ src/
     __tests__/                Vitest suites (ai, progress, core: config/date/router/storage)
   components/
     AppHeader, Onboarding, AdaptiveSlider, CompilingScreen, Workspace, LearningTree,
-    ProgressPercentile, PracticeModal, ReviewPage, ShopPage, SettingsPage, Pippin
+    ProgressPercentile, PracticeModal, ReviewPage, ShopPage, SettingsPage, Guide
 e2e/
   smoke.spec.ts               Playwright end-to-end coverage
 public/
-  _redirects, favicon.svg, mascot/pippin.svg
+  _redirects, favicon.svg, mascot/guide.svg
 ```
 
 Design primitives live in `src/index.css` (`@layer components`): `.card-3d` (rounded-3xl, `border-2 border-b-4`) and `.btn-3d` (tactile `border-b-4`, presses with `active:translate-y-[2px]`). Fonts are bundled via `@fontsource-variable` (Fredoka for display, Nunito for body), so the app works offline. Telemetry numbers use `tabular-nums`.

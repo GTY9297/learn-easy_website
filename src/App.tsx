@@ -33,7 +33,7 @@ import { readTerrainOverrides } from './lib/terrain';
 import { clearTreeCache } from './lib/tree';
 import { AppHeader } from './components/AppHeader';
 import { Home } from './components/Home';
-import { Landing } from './components/Landing';
+import { DecodeLanding as Landing } from './components/DecodeLanding';
 import { Learn } from './components/Learn';
 import { Onboarding, type OnboardingResult } from './components/Onboarding';
 import { Roadmap } from './components/Roadmap';
@@ -345,7 +345,7 @@ export default function App() {
     const current = stateRef.current;
     if (!current) return;
     const card = buildProofCard(current, todayISO());
-    const filename = `justlearn-proof-${safeFilename(current.profile.skill)}-${card.periodEnd}.json`;
+    const filename = `learn-easy-proof-${safeFilename(current.profile.skill)}-${card.periodEnd}.json`;
     downloadJson(filename, proofCardExport(card));
     notify(`Downloaded ${filename}.`, 'success');
   }, [notify]);
@@ -409,7 +409,10 @@ export default function App() {
       page = <Landing hasState={false} onNavigate={go} />;
     }
   } else if (route === '/') {
-    page = <Landing hasState onNavigate={go} />;
+    const levels = appState.tree ? roadmapLevels(appState.tree) : [];
+    const states = buildLevelStateMap(levels, appState.progress.masteredSubdivisionIds);
+    const next = levels.find(level => states[level.node.id] === 'current');
+    page = <Landing hasState onNavigate={go} onStart={() => next ? launchNodeById(next.node.id) : go('/roadmap')} />;
   } else if (route === '/setup') {
     page = editingSetup ? (
       <Onboarding
@@ -487,10 +490,6 @@ export default function App() {
             <div>
               <span className="eyebrow">AI Tutor · scoped doubt studio</span>
               <h1>Ask about what you are learning right now</h1>
-              <p className="page-sub">
-                The tutor stays scoped to your current lesson. During a session it hard-locks while you answer quiz checks or
-                log an active drill, then unlocks on Teach, Example, Summary and review.
-              </p>
             </div>
           </section>
           <TutorStudio context={tutorContext} locked={false} />
@@ -523,8 +522,8 @@ export default function App() {
 
   return (
     <div className="dp-root" data-route={route}>
-      {!appState && route !== '/setup' ? <AppHeader route={route} hasState={false} onNavigate={go} /> : null}
-      {appState && route === '/' ? <AppHeader route={route} hasState onNavigate={go} /> : null}
+      
+      
       {page}
 
       {appState && activeSession ? (

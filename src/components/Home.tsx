@@ -131,6 +131,7 @@ export function Home({
   return (
     <main className="page home" data-testid="home">
       <section className="home-hero">
+        
         <div>
           <span className="eyebrow">{greetingForNow(new Date())} · {formatLongDate(today)}</span>
           <h1>
@@ -207,6 +208,7 @@ export function Home({
 
       {/* This week / Upcoming sessions */}
       <section className="card-3d home-week" aria-label="Schedule">
+        
         <div className="section-head">
           <div>
             <h2>

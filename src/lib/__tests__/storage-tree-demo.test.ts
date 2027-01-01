@@ -67,8 +67,8 @@ describe('storage v3 constants & helpers', () => {
     expect(isCheckInStatus('Done')).toBe(false);
     expect(isCheckInStatus(null)).toBe(false);
     expect(safeFilename('Python — Deep Work!')).toBe('python-deep-work');
-    expect(safeFilename('!!!')).toBe('justlearn');
-    expect(safeFilename('')).toBe('justlearn');
+    expect(safeFilename('!!!')).toBe('learn-easy');
+    expect(safeFilename('')).toBe('learn-easy');
     expect(safeFilename('a'.repeat(60))).toHaveLength(40);
   });
 });
@@ -305,7 +305,7 @@ describe('buildProgressExport', () => {
     };
     const exported = buildProgressExport(withProgress, TODAY);
     expect(exported).toMatchObject({
-      app: 'JustLearn',
+      app: 'Learn Easy',
       version: 3,
       profile: withProgress.profile,
       learnerName: 'Pranav',

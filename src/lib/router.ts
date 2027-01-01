@@ -28,22 +28,22 @@ export function resolveRoute(pathname: string): RoutePath {
 export function routeTitle(route: RoutePath): string {
   switch (route) {
     case '/setup':
-      return 'Set up · JustLearn';
+      return 'Set up · Learn Easy';
     case '/app':
-      return 'Today Dashboard · JustLearn';
+      return 'Today Dashboard · Learn Easy';
     case '/timetable':
-      return 'Timetable & Calendar Scheduler · JustLearn';
+      return 'Timetable & Calendar Scheduler · Learn Easy';
     case '/roadmap':
-      return 'Roadmap View · JustLearn';
+      return 'Roadmap View · Learn Easy';
     case '/learn':
-      return 'Learn · JustLearn';
+      return 'Learn · Learn Easy';
     case '/tutor':
-      return 'AI Tutor · JustLearn';
+      return 'AI Tutor · Learn Easy';
     case '/settings':
-      return 'Settings · JustLearn';
+      return 'Settings · Learn Easy';
     case '/':
     default:
-      return 'JustLearn — learn it, prove it, keep it';
+      return 'Learn Easy — learn it, prove it, keep it';
   }
 }
 

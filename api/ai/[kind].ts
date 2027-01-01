@@ -63,7 +63,16 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   }
 
   const env: ServerEnv = process.env as ServerEnv;
-  const result = await handleAIRequest(kind, body, { env, cache });
+  let result: Awaited<ReturnType<typeof handleAIRequest>>;
+  try {
+    result = await handleAIRequest(kind, body, { env, cache });
+  } catch {
+    res.statusCode = 503;
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.end(JSON.stringify({ ok: false, error: { code: 'server-error', reason: 'Live path service is temporarily unavailable.', status: 503 } }));
+    return;
+  }
 
   res.statusCode = result.status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');

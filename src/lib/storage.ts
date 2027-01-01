@@ -342,7 +342,7 @@ export function createInitialDomainState(): DomainState {
 
 export function buildProgressExport(state: AppState, today: string = todayISO()): Record<string, unknown> {
   return {
-    app: 'JustLearn',
+    app: 'Learn Easy',
     version: 3,
     exportedAt: new Date().toISOString(),
     profile: state.profile,
@@ -415,5 +415,5 @@ export function safeFilename(value: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 40);
-  return cleaned || 'justlearn';
+  return cleaned || 'learn-easy';
 }

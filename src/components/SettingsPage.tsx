@@ -128,7 +128,7 @@ export function SettingsPage({
             <ArrowLeft size={18} aria-hidden="true" />
           </button>
           <div>
-            <span className="eyebrow">JustLearn · utility</span>
+            <span className="eyebrow">Learn Easy · utility</span>
             <h1>Settings</h1>
           </div>
         </div>
@@ -220,7 +220,7 @@ export function SettingsPage({
           <h2>Data &amp; progress</h2>
           <p className="stat-note">
             Export a summary of your plan and proof-of-work data, reset progress on the current roadmap, or wipe this
-            device’s JustLearn state and caches completely. No credentials are ever stored.
+            device’s Learn Easy state and caches completely. No credentials are ever stored.
           </p>
           <div className="settings-actions">
             <button
@@ -228,7 +228,7 @@ export function SettingsPage({
               className="btn-3d btn-void btn-sm"
               data-testid="export-data"
               onClick={() => {
-                const filename = `justlearn-${safeFilename(profile.skill)}-progress.json`;
+                const filename = `learn-easy-${safeFilename(profile.skill)}-progress.json`;
                 downloadJson(filename, buildProgressExport(state, today));
                 notify(`Downloaded ${filename}.`, 'success');
               }}

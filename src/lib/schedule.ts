@@ -382,7 +382,7 @@ export function buildICS(sessions: StudySession[], options: ICSOptions): string 
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//JustLearn//Skill Mastery Platform//EN',
+    'PRODID:-//Learn Easy//Skill Mastery Platform//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapeICSText(`${options.skill} sessions — ${options.learnerName}`)}`,
@@ -397,13 +397,13 @@ export function buildICS(sessions: StudySession[], options: ICSOptions): string 
       `Recurring weekday: ${ACTIVE_DAY_LABELS[session.weekday]}.`,
     ].join('\n');
     lines.push('BEGIN:VEVENT');
-    lines.push(`UID:${session.id}@driftpath.local`);
+    lines.push(`UID:${session.id}@learn-easy.local`);
     lines.push(`DTSTAMP:${stamp}`);
     lines.push(`DTSTART:${icsLocalDateTime(session.date, session.startTime)}`);
     lines.push(`DTEND:${icsLocalDateTime(session.date, session.startTime, session.minutes)}`);
     lines.push(`SUMMARY:${escapeICSText(summary)}`);
     lines.push(`DESCRIPTION:${escapeICSText(description)}`);
-    lines.push(`CATEGORIES:${escapeICSText(`JustLearn,${options.skill}`)}`);
+    lines.push(`CATEGORIES:${escapeICSText(`Learn Easy,${options.skill}`)}`);
     lines.push('STATUS:CONFIRMED');
     lines.push(`X-DRIFTPATH-STATUS:${session.status.toUpperCase()}`);
     lines.push('END:VEVENT');

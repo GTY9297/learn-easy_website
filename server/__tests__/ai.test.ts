@@ -1148,7 +1148,7 @@ describe('server mastery-question generation', () => {
     expect(result.body.questions).toHaveLength(count);
     expect(result.body.questions[0]?.hint).toBe('Decide what you expect before you run anything.');
     expect(result.body.questions.every((question) => question.hint.length >= 4)).toBe(true);
-    expect(result.body.questions.every((question) => !('pippinCue' in question))).toBe(true);
+    expect(result.body.questions.every((question) => !('guideCue' in question))).toBe(true);
 
     const request = requestOf(fetchImpl, 0);
     expect(request.body.response_format).toEqual({
@@ -1159,8 +1159,8 @@ describe('server mastery-question generation', () => {
     expect(sent).toContain('Trace a worked example');
     expect(sent).toContain('Core Python moves');
     expect(sent).toContain(`Write exactly ${count} questions`);
-    expect(sent).not.toContain('pippinCue');
-    expect(sent).not.toMatch(/Pippin/i);
+    expect(sent).not.toContain('guideCue');
+    expect(sent).not.toMatch(/Guide/i);
   });
 
   it('computes the budget from urgency, active days and depth instead of hardcoding 5', async () => {
@@ -1201,7 +1201,7 @@ describe('server mastery-question generation', () => {
     delete (noHint.questions[0] as { hint?: string }).hint;
     const legacyCue = rawQuestions(count);
     delete (legacyCue.questions[0] as { hint?: string }).hint;
-    (legacyCue.questions[0] as Record<string, unknown>).pippinCue = 'Old field only';
+    (legacyCue.questions[0] as Record<string, unknown>).guideCue = 'Old field only';
 
     const cases = [wrongCount, noHint, legacyCue];
     for (const payload of cases) {

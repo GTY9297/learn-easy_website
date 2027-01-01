@@ -1,9 +1,9 @@
 {
-  "name": "justlearn",
+  "name": "learn-easy",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "JustLearn - a branching learning tree with practice gates, spaced reviews, and honest streaks.",
+  "description": "Learn Easy - a branching learning tree with practice gates, spaced reviews, and honest streaks.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -14,10 +14,12 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "verify": "npm run typecheck && npm run typecheck:server && npm run typecheck:e2e && npm run lint && npm run test && npm run build"
+    "verify": "npm run typecheck && npm run typecheck:server && npm run typecheck:e2e && npm run lint && npm run test && npm run build",
+    "prebuild": "node scripts/check-claims.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.1.1",
+    "@fontsource-variable/newsreader": "^6.0.3",
     "@fontsource-variable/nunito": "^5.1.1",
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",

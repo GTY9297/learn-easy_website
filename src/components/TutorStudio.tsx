@@ -126,6 +126,7 @@ export function TutorStudio({ context, locked, compact = false, lessonSummary = 
   return (
     <section className={`tutor-studio ${compact ? 'is-compact' : ''}`} data-testid="tutor-studio">
       <header className="tutor-head">
+        
         <div>
           <span className="eyebrow"><Sparkles size={13} aria-hidden="true" /> Scoped doubt studio</span>
           <h2>{context.nodeTitle}</h2>
@@ -161,6 +162,7 @@ export function TutorStudio({ context, locked, compact = false, lessonSummary = 
           <div className="tutor-thread" ref={listRef} data-testid="tutor-thread" aria-live="polite">
             {messages.length === 0 && !loading ? (
               <div className="tutor-empty">
+                
                 <Lightbulb size={20} aria-hidden="true" />
                 <p>
                   Ask a doubt about <strong>{context.nodeTitle}</strong>. The tutor is scoped to this lesson — it will not hand

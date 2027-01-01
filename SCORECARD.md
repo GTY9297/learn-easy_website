@@ -1,4 +1,4 @@
-# JustLearn — Hackathon Judge Scorecard
+# Learn Easy — Hackathon Judge Scorecard
 
 **Verdict: PASS — all six categories score 9.5 / 10 (gate: every category ≥ 9.0).**
 
@@ -61,10 +61,10 @@ Scored against the production build (`dist/`) on 2026-12-28, Node 22.24.0, Windo
   - Error scenarios in the real UI (each falls back to 23 nodes, zero page errors, warning contains no HTTP status, host, key, or provider):
     | Scenario | `errorCode` | User-facing warning |
     | --- | --- | --- |
-    | HTTP 429 | `rate-limited` | "The live path service is busy right now. JustLearn loaded a built-in starter path — try again in a minute." |
-    | HTTP 401 | `auth` | "The live path service could not be reached, so JustLearn loaded a built-in starter path." |
-    | HTTP 503 | `server-error` | "The live path service had a problem, so JustLearn loaded a built-in starter path. Try again soon." |
-    | Non-JSON body | `invalid-response` | "The live path service returned an unexpected answer, so JustLearn loaded a built-in starter path." |
+    | HTTP 429 | `rate-limited` | "The live path service is busy right now. Learn Easy loaded a built-in starter path — try again in a minute." |
+    | HTTP 401 | `auth` | "The live path service could not be reached, so Learn Easy loaded a built-in starter path." |
+    | HTTP 503 | `server-error` | "The live path service had a problem, so Learn Easy loaded a built-in starter path. Try again soon." |
+    | Non-JSON body | `invalid-response` | "The live path service returned an unexpected answer, so Learn Easy loaded a built-in starter path." |
     | Cyclic prerequisite graph | `invalid-response` | same plain "unexpected answer" copy |
   - Unit coverage: 10 tests in `ai.test.ts` (missing key, request shape + valid plan, 429, network throw → offline, invalid JSON, abort propagation, cyclic graph, deterministic offline practice, live practice, tree layout) and 5 config/error tests in `core.test.ts` (legacy `VITE_AI_*` ignored, defaults trimming, auth without leakage, server error + model in request body, invalid practice JSON fallback).
 - **Privacy:** `grep -i "gemini|api[ _-]?key|provider|openai|model"` across `src/components` returns **no matches**; UI copy says "live path service" / "built-in starter path" / "offline practice set". Exported JSON contains only `app`, `version`, `exportedAt`, `profile`, `progress` (asserted in unit + E2E tests).
@@ -77,7 +77,7 @@ Scored against the production build (`dist/`) on 2026-12-28, Node 22.24.0, Windo
 
 **Evidence**
 
-- **Five one-question screens** (`src/components/Onboarding.tsx`): skill/habit (free text 2–60 chars or quick-pick chips) → current level → daily time (`AdaptiveSlider`, 10–60 min in 5-min steps, four semantic zones) → goal → pace (with a full answer summary). Progress bar (`onboarding-progress`), Back and Next on every step, Pippin reactions, and a skippable-on-edit Cancel button.
+- **Five one-question screens** (`src/components/Onboarding.tsx`): skill/habit (free text 2–60 chars or quick-pick chips) → current level → daily time (`AdaptiveSlider`, 10–60 min in 5-min steps, four semantic zones) → goal → pace (with a full answer summary). Progress bar (`onboarding-progress`), Back and Next on every step, Guide reactions, and a skippable-on-edit Cancel button.
 - **Compiling overlay** (`CompilingScreen.tsx`): four named phases, elapsed timer, progress bar, Escape/Cancel wired to `AbortController`. In onboarding edit mode it shows both "Keep current plan" (leaves the saved plan untouched) and "Cancel compile" (aborts, stays with answers). In the workspace recompile overlay it shows a single "Cancel — keep current plan".
 - **Route guards** (`src/lib/router.ts`, unit-tested in `core.test.ts`):
   - no saved state → `/setup` (any path);
@@ -100,7 +100,7 @@ Scored against the production build (`dist/`) on 2026-12-28, Node 22.24.0, Windo
 - **Node states:** completed (green, check mark), current ("You are here" pill, blue, pulsing ring), upcoming (purple, unlocked), locked (grey, lock-step prerequisite gating when earlier prerequisites are incomplete). A legend sits inside the viewport. Inspector shows branch, title, summary, state chips, estimated minutes, and a Practice/Review CTA for unlocked nodes.
 - **Interactions:** mouse-wheel zoom anchored at the cursor, two-pointer pinch zoom, zoom buttons (`0.65×`–`3.4×`), drag pan with pointer capture and click suppression, Reset view, Center on current (1.55× focused on the current node), click or keyboard (Enter/Space) selection, Esc/close to clear the inspector. Transform is exposed as `translate(...) scale(...)` on `tree-transform` and verified numerically in E2E.
 - **Progressive labels:** at default zoom only the current, selected, or hovered topic shows a label (truncated to avoid collisions); at `scale ≥ 1.35` all topic labels appear; at `scale ≥ 1.5` branch names appear at the branch tips. E2E asserts label counts at default/zoomed thresholds.
-- **Tree-first route:** `/app` renders a compact tree header (Pippin, skill, "You are here: …", completed/XP/streak summary, session CTA, Overview button) above the tree, progress, and launcher; reload-safe (E2E asserts header copy and reload).
+- **Tree-first route:** `/app` renders a compact tree header (Guide, skill, "You are here: …", completed/XP/streak summary, session CTA, Overview button) above the tree, progress, and launcher; reload-safe (E2E asserts header copy and reload).
 - **Unit tests:** two layout tests in `core.test.ts` verify all 23 nodes receive unique positions inside the viewBox, all five branches exist in order, trunk nodes stay within ±7 px of x = 600 and climb upward, each canopy branch has a path and spans > 150 px tip-to-tip, and Core/Mastery fan to opposite sides.
 - **Visual review:** screenshots of default view, centered view, live 19-node plan, and 390×844 mobile tree confirmed the branching silhouette, node contrast, and readable labels.
 
@@ -120,7 +120,7 @@ Scored against the production build (`dist/`) on 2026-12-28, Node 22.24.0, Windo
 - **Exact-value tests:** `core.test.ts` constructs five consecutive completed days, asserts 5/23 → 22% completion and `round(0.22×80 + 10 + 5.714) = 33`, calls it twice to prove stability, and asserts a fully completed, 12-day-streak, 7-active-day state computes 100 raw → clamped **99**. `progress.test.ts` includes its own percentile test; the zero-progress case asserts 0.
 - **E2E evidence:** after one completed topic the workspace shows 4% completion, `completed-count` = 1, `aria-valuenow` = 4, and "Ahead of 6%" — matching `round(0.0435×80 + 2 + 1.143) = 6`; the value is identical after a full page reload and on the tree-first `/app` route.
 - **Spaced repetition:** completion schedules a review at +1 day; successful reviews reschedule at 1 → 3 → 6 → 12 → 24 → 30 days (cap 30), unit-tested with fixed dates.
-- **Streak & freeze rules:** first activity = 1; next-day activity increments; same-day repeats hold; a 1-day gap consumes a freeze (80 XP, shelf max 3, starting at 1) and preserves the streak; longer gaps or a 1-day gap without a freeze reset the streak to 1 (Pippin `ultra_angry` + "Streak broken"). Freeze purchase refuses when XP < 80 or shelf is full; both paths unit-tested. Daily-goal status derives from today's logged minutes vs. the daily target; E2E verifies 10 minutes logged after one 10-minute topic and `1/3` → `2/3` freezes after redemption.
+- **Streak & freeze rules:** first activity = 1; next-day activity increments; same-day repeats hold; a 1-day gap consumes a freeze (80 XP, shelf max 3, starting at 1) and preserves the streak; longer gaps or a 1-day gap without a freeze reset the streak to 1 (Guide `ultra_angry` + "Streak broken"). Freeze purchase refuses when XP < 80 or shelf is full; both paths unit-tested. Daily-goal status derives from today's logged minutes vs. the daily target; E2E verifies 10 minutes logged after one 10-minute topic and `1/3` → `2/3` freezes after redemption.
 
 **Why not 10:** the percentile is a transparent heuristic over a *simulated* cohort (explicitly required and labelled); it is not derived from real peer data.
 

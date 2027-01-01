@@ -246,6 +246,7 @@ function BiomeSection({
                     nodeRefs.current[index] = el;
                   }}
                 >
+                  
                   {interactive ? (
                     <button
                       type="button"

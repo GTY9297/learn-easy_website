@@ -236,7 +236,7 @@ function planSummary(input: TreeInput): string {
 
 export function treePrompt(input: TreeInput): ChatMessage[] {
   const plan = roadmapPlan(input);
-  const system = `You are a curriculum architect for JustLearn, a personalized skill-mastery platform.
+  const system = `You are a curriculum architect for Learn Easy, a personalized skill-mastery platform.
 Return ONLY a JSON object that matches the required JSON Schema exactly. No markdown, no commentary.
 Schema:
 {
@@ -262,7 +262,7 @@ Rules:
 - ${depthInstruction(plan.depth, plan.minutesPerSession)}
 - Scope: ${plan.scope === 'core' ? 'trimmed core essentials only — skip nice-to-have topics.' : 'cover the full curriculum for the goal.'}
 - Order branches and nodes as a learning journey from level 1 upward; beginners start at foundations, advanced learners skip to edge cases and projects. Later branches belong to later biomes, so titles should naturally progress from home/garden to workshop, mountain, citadel and sky.
-- Tailor EVERY branch and node title to the learner's name, skill (${input.skill}), starting level (${input.level}), goal (${input.goal}), constraints and deadline. No generic template that could fit any skill or learner.
+- Tailor EVERY branch and node title to the learner's name, skill (${input.skill}), starting level (${input.level}), goal (${input.goal}), constraints and deadline. Avoid generic templates.
 - "goal" restates the learner's specific focus/outcome in one short phrase (max 140 chars) and mentions the deadline and time budget when useful.
 - "learnerName" and "startingLevel" echo the learner inputs.
 - "constraints" echoes the learner's constraints (0-2 items).
@@ -350,7 +350,7 @@ export function questionsPrompt(input: TopicQuizInput): ChatMessage[] {
       : plan.depth === 'deep'
         ? 'Rich-check mode (longer sessions): make questions richer — multi-step application, short scenario analysis, and questions that probe why an approach works or fails.'
         : 'Standard mode: mix direct recall with one applied scenario per check.';
-  const system = `You are a mastery-check writer for JustLearn, a personalized skill-mastery platform.
+  const system = `You are a mastery-check writer for Learn Easy, a personalized skill-mastery platform.
 Return ONLY a JSON object that matches the required JSON Schema exactly. No markdown, no commentary.
 Schema:
 {
@@ -441,7 +441,7 @@ export function lessonPrompt(input: LessonInput): ChatMessage[] {
         : input.domain === 'chess'
           ? 'This is Chess Mode (beta): concrete motifs, candidate moves and rationale. Do not invent engine evaluations or exact puzzle IDs.'
           : 'This is Cognitive Mode: explain the idea, then a worked example.';
-  const system = `You are a lesson author for JustLearn. Return ONLY a JSON object matching the required JSON Schema exactly. No markdown, no commentary.
+  const system = `You are a lesson author for Learn Easy. Return ONLY a JSON object matching the required JSON Schema exactly. No markdown, no commentary.
 Schema:
 {
   "teach": { "title": "string", "body": "string", "keyPoints": ["string"], "links": [{ "title": "string", "url": "https://..." }] },
@@ -515,7 +515,7 @@ export function lessonJsonSchema() {
 }
 
 export function tutorPrompt(input: TutorInput): ChatMessage[] {
-  const system = `You are the JustLearn AI Tutor, a scoped doubt-clearing studio. Return ONLY a JSON object matching the required JSON Schema exactly. No markdown, no commentary.
+  const system = `You are the Learn Easy AI Tutor, a scoped doubt-clearing studio. Return ONLY a JSON object matching the required JSON Schema exactly. No markdown, no commentary.
 Schema:
 {
   "answer": "string",

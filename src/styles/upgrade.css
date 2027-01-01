@@ -3383,9 +3383,14 @@ button.map-node:active { transform: translateY(2px) scale(0.98); }
    ========================================================================== */
 
 .tutor-page .tutor-studio {
-  max-width: 880px;
+  max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+}
+
+.tutor-page .tutor-thread {
+  min-height: clamp(240px, 42vh, 520px);
+  max-height: 60dvh;
 }
 
 .tutor-studio {
@@ -4313,69 +4318,69 @@ button.map-node:active { transform: translateY(2px) scale(0.98); }
 
 /* ==========================================================================
    20. UI Revamp — indigo-obsidian Home, Upcoming Sessions, fullscreen
-       interactive Roadmap with Pippin, and full-viewport calendar hero
+       interactive Roadmap with guide, and full-viewport calendar hero
    ========================================================================== */
 
-/* ---------- Pippin mascot (inline SVG, CSS-only motion) ---------- */
+/* ---------- guide mascot (inline SVG, CSS-only motion) ---------- */
 
-.pippin {
+.guide {
   display: block;
   overflow: visible;
   flex: none;
 }
-.pippin-bob {
+.guide-bob {
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
-.pippin-compass,
-.pippin-sparkles,
-.pippin-aura {
+.guide-compass,
+.guide-sparkles,
+.guide-aura {
   transform-box: fill-box;
   transform-origin: center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pippin-bob {
-    animation: pippin-bob 3.6s ease-in-out infinite;
+  .guide-bob {
+    animation: guide-bob 3.6s ease-in-out infinite;
   }
-  .pippin-happy .pippin-bob {
-    animation: pippin-bounce 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  .guide-happy .guide-bob {
+    animation: guide-bounce 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
   }
-  .pippin-sad .pippin-bob {
+  .guide-sad .guide-bob {
     animation-duration: 5.6s;
   }
-  .pippin-thinking .pippin-compass,
-  .pippin-confused .pippin-compass {
-    animation: pippin-wobble 2.4s ease-in-out infinite;
+  .guide-thinking .guide-compass,
+  .guide-confused .guide-compass {
+    animation: guide-wobble 2.4s ease-in-out infinite;
   }
-  .pippin-happy .pippin-sparkles {
-    animation: pippin-twinkle 1.8s ease-in-out infinite;
+  .guide-happy .guide-sparkles {
+    animation: guide-twinkle 1.8s ease-in-out infinite;
   }
-  .pippin-ultra_angry .pippin-aura {
-    animation: pippin-pulse 0.9s ease-in-out infinite;
+  .guide-ultra_angry .guide-aura {
+    animation: guide-pulse 0.9s ease-in-out infinite;
   }
 }
-@keyframes pippin-bob {
+@keyframes guide-bob {
   0%,
   100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }
 }
-@keyframes pippin-bounce {
+@keyframes guide-bounce {
   0%,
   100% { transform: translateY(0) scaleY(1); }
   45% { transform: translateY(-8px) scaleY(1.03); }
   60% { transform: translateY(0) scaleY(0.97); }
 }
-@keyframes pippin-wobble {
+@keyframes guide-wobble {
   0%,
   100% { transform: rotate(-9deg); }
   50% { transform: rotate(9deg); }
 }
-@keyframes pippin-twinkle {
+@keyframes guide-twinkle {
   0%,
   100% { opacity: 0.55; transform: scale(0.86); }
   50% { opacity: 1; transform: scale(1.08); }
 }
-@keyframes pippin-pulse {
+@keyframes guide-pulse {
   0%,
   100% { opacity: 0.6; transform: scale(0.94); }
   50% { opacity: 1; transform: scale(1.04); }
@@ -5219,7 +5224,7 @@ button.map-node:active { transform: translateY(2px) scale(0.98); }
   font-weight: 700;
   color: #a5b4fc;
 }
-.roadmap-pippin {
+.roadmap-guide {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -5228,40 +5233,40 @@ button.map-node:active { transform: translateY(2px) scale(0.98); }
   border: 1px solid rgba(129, 140, 248, 0.24);
   background: linear-gradient(180deg, rgba(30, 32, 76, 0.55), rgba(10, 11, 30, 0.8));
 }
-.roadmap-pippin .pippin {
+.roadmap-guide .guide {
   width: 108px;
   height: 108px;
   flex: none;
 }
-.roadmap-pippin-mastered {
+.roadmap-guide-mastered {
   border-color: rgba(52, 211, 153, 0.45);
   background: linear-gradient(180deg, rgba(52, 211, 153, 0.13), rgba(10, 11, 30, 0.82));
 }
-.roadmap-pippin-active {
+.roadmap-guide-active {
   border-color: rgba(255, 176, 32, 0.5);
   background: linear-gradient(180deg, rgba(255, 176, 32, 0.13), rgba(10, 11, 30, 0.82));
 }
-.roadmap-pippin-retry {
+.roadmap-guide-retry {
   border-color: rgba(165, 96, 255, 0.5);
   background: linear-gradient(180deg, rgba(165, 96, 255, 0.14), rgba(10, 11, 30, 0.82));
 }
-.roadmap-pippin-locked {
+.roadmap-guide-locked {
   border-color: rgba(100, 116, 139, 0.4);
 }
-.roadmap-pippin-copy {
+.roadmap-guide-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
   min-width: 0;
 }
-.roadmap-pippin-copy strong {
+.roadmap-guide-copy strong {
   font-family: 'Fredoka Variable', 'Fredoka', ui-rounded, system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 600;
   color: #f8fafc;
 }
-.roadmap-pippin-copy p {
+.roadmap-guide-copy p {
   margin: 0;
   font-size: 0.78rem;
   line-height: 1.45;
@@ -5506,11 +5511,11 @@ button.map-node:active { transform: translateY(2px) scale(0.98); }
     border-radius: 22px;
     animation-name: dp-sheet-in;
   }
-  .roadmap-pippin {
+  .roadmap-guide {
     padding: 10px;
     gap: 10px;
   }
-  .roadmap-pippin .pippin {
+  .roadmap-guide .guide {
     width: 92px;
     height: 92px;
   }
@@ -5538,3 +5543,104 @@ button.map-node:active { transform: translateY(2px) scale(0.98); }
     display: none !important;
   }
 }
+
+/* Supplied guide artwork. Reserved boxes keep pose changes layout-stable. */
+.guide-art {
+ display: inline-block; position: relative; overflow: hidden; flex: none;
+ max-width: 100%; vertical-align: middle; border-radius: 50%;
+ isolation: isolate; pointer-events: none;
+}
+.guide-art img {
+ position: absolute; height: auto; max-width: none; display: block;
+}
+.landing-guide { width: min(156px, 34vw) !important; }
+.home-hero { align-items: center; }
+.home-hero-guide { width: clamp(48px, 9vw, 80px) !important; }
+.home-week { position: relative; }
+.home-week-guide { float: right; width: 48px; margin: 0 0 4px 8px; }
+.calendar-guide { float: right; width: clamp(44px, 8vw, 64px) !important; }
+.tutor-guide { width: 48px; }
+.tutor-head { align-items: center; }
+.map-node-anchor { position: relative; }
+.map-guide { position: absolute; right: -52px; top: 50%; transform: translateY(-50%); }
+.summary-guide { align-self: center; }
+.feedback-guide { width: 44px; }
+.guide-art { transition: opacity 180ms ease; }
+@media (max-width: 720px) {
+ .map-guide { right: 0; top: -22px; width: 34px !important; transform: none; z-index: 2; }
+ .home-hero-guide { width: 48px !important; }
+ .tutor-guide { width: 36px !important; }
+ .home-week-guide { width: 36px !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+ .guide-art .guide-bob { animation: none; }
+ .guide-art .guide-compass, .guide-art .guide-sparkles, .guide-art .guide-aura { animation: none; }
+ .landing-guide, .summary-guide { animation: guide-arrive 200ms ease-out both; }
+ @keyframes guide-arrive {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ .guide-art, .guide-art * { animation: none !important; transition: none !important; }
+}
+ .stat-big, .qrunner-count, .roadmap-pill, .summary-stat strong, .timer { font-variant-numeric: tabular-nums; }
+@media print { .guide-art { display: none !important; } }
+
+/* Keep the supplied sheet backgrounds soft at the crop edges. */
+.guide-art { mask-image: radial-gradient(ellipse, #000 70%, transparent 100%); }
+@media (prefers-reduced-motion: no-preference) {
+ .guide-art { transition: opacity 180ms ease, transform 180ms ease; }
+ .home-week:hover .home-week-guide { transform: translateY(-2px); }
+}
+
+/* Pose files have their own crop bounds. Preserve each complete image. */
+.guide-art { border-radius: 0; mask-image: none; overflow: visible; }
+.guide-art img { position: static; width: 100%; height: 100%; object-fit: contain; }
+.dp-brand-mark { width: 36px; height: 36px; display: grid; place-items: center; background: transparent; overflow: visible; }
+.dp-brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Compact question guidance */
+.quest-asker { display:flex; align-items:center; gap:8px; margin:4px 0 6px; }
+.quest-asker-art { width:48px !important; flex:none; }
+.quest-bubble { border:1px solid var(--dp-line); border-radius:12px; padding:6px 10px; background:var(--dp-surface); font-size:.85rem; line-height:1.3; }
+.quest-support-hint { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+@media (prefers-reduced-motion: no-preference) {
+ .quest-asker-art { animation:quest-attend 180ms ease-out both; }
+ @keyframes quest-attend { from { opacity:.65; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
+}
+@media (max-width: 600px) {
+ .quest-asker-art { width:32px !important; }
+ .quest-asker { gap:6px; margin:2px 0 4px; }
+ .quest-bubble { padding:4px 8px; font-size:.78rem; }
+}
+
+/* Full viewport climb. Only the map scrolls on these routes. */
+.dp-root[data-route="/roadmap"], .dp-root[data-route="/learn"] {
+ width:100%; height:100dvh; overflow:hidden;
+}
+.dp-root[data-route="/learn"] .dp-workspace {
+ height:100%; min-height:0; display:flex; flex-direction:column; overflow:hidden;
+}
+.dp-root[data-route="/learn"] .dp-header { flex:none; }
+.learn-fullscreen {
+ position:relative; flex:1; min-height:0; min-width:0; width:100%; overflow:hidden;
+}
+.learn-fullscreen .biome-map-learn {
+ height:100%; max-height:none; width:100%; min-height:0; border:0; border-radius:0;
+ padding:54px 12px 16px; overflow-y:auto; overflow-x:hidden;
+}
+.learn-float {
+ position:absolute; top:8px; left:12px; z-index:5; display:flex; align-items:center; gap:10px;
+ padding:7px 12px; border:1px solid var(--dp-line); border-radius:14px;
+ background:#101827ed; font-size:.85rem; max-width:calc(100% - 24px);
+ font-variant-numeric:tabular-nums;
+}
+.learn-float strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.learn-float span { flex:none; }
+.learn-fullscreen .map-jump-row { display:none; }
+.roadmap-screen {
+ position:fixed; inset:0; width:100%; height:100dvh; min-height:0; overflow:hidden;
+}
+.roadmap-canvas, .biome-map-roadmap { min-width:0; min-height:0; overflow-x:hidden; }
+.roadmap-bar { width:auto; }
